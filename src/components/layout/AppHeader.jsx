@@ -1,6 +1,6 @@
 import React from 'react';
 import { Bell, Check, ChevronDown, Loader2, LogOut, Plus, Settings, TriangleAlert } from 'lucide-react';
-import { SECTIONS, PHONE_NAV } from '../../constants/navigation';
+import { SECTIONS, PHONE_NAV, VERSION } from '../../constants/navigation';
 import { needsAttention } from '../../domain/upcoming';
 import { signOutUser } from '../../auth';
 import { Plate, Status } from '../ui/Display';
@@ -75,6 +75,7 @@ function Sidebar({ section, onSelect, vehicles, active, onVehicle, onAddVehicle,
       )}
       <div className="sidebar-foot">
         <button type="button" className="side-link" aria-current={section === 'settings' ? 'page' : undefined} onClick={() => onSelect('settings')}><Settings size={19} aria-hidden="true" />Settings and help</button>
+        <p className="app-version">Version {VERSION}</p>
         <div className="sidebar-account">
           <span className="avatar" aria-hidden="true">{(userEmail || '?')[0].toUpperCase()}</span>
           <div><span>{userEmail || 'Signed in'}</span><SyncState saveState={saveState} onRetry={onRetrySave} /></div>
