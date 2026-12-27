@@ -15,11 +15,11 @@
 .switcher:hover, .switcher[aria-expanded='true'], .top-icon:hover, .top-icon[aria-expanded='true'] { background: rgb(255 255 255 / 0.1); }
 .switcher-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .top-icon { position: relative; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: var(--radius); background: none; color: inherit; }
-.count { position: absolute; top: 3px; right: 2px; min-width: 18px; padding: 0 5px; border-radius: 9px; background: #fff; color: var(--bad); font-size: 12px; font-weight: 600; line-height: 18px; }
+.count { position: absolute; top: 3px; right: 2px; min-width: 18px; padding: 0 5px; border-radius: 9px; background: #fff; color: var(--bad-on-white); font-size: 12px; font-weight: 600; line-height: 18px; }
 .account { width: 32px; height: 32px; padding: 0; border: 1px solid var(--on-brand-2); border-radius: 50%; background: none; color: inherit; font-weight: 600; line-height: 1; }
 .account:hover { background: rgb(255 255 255 / 0.1); }
 .sync { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--on-brand-2); white-space: nowrap; }
-.sync.error { padding: 5px 10px; border: 0; border-radius: var(--radius); background: #fff; color: var(--bad); font-weight: 600; }
+.sync.error { padding: 5px 10px; border: 0; border-radius: var(--radius); background: #fff; color: var(--bad-on-white); font-weight: 600; }
 
 .popover-wrap { position: relative; min-width: 0; }
 .popover { position: absolute; z-index: 30; top: calc(100% + 6px); min-width: 300px; padding: 6px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-overlay); }
@@ -64,7 +64,7 @@
 .sidebar-foot { margin-top: auto; padding-top: 12px; }
 .sidebar-account { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 12px 4px 0 8px; border-top: 1px solid rgb(255 255 255 / 0.14); }
 .sidebar-account > div { flex: 1; min-width: 0; font-size: var(--text-sm); } .sidebar-account > div > span:first-child { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sidebar-account .sync { font-size: var(--text-xs); color: var(--mint); } .sidebar-account .sync.error { color: var(--bad); margin-top: 3px; }
+.sidebar-account .sync { font-size: var(--text-xs); color: var(--mint); } .sidebar-account .sync.error { color: var(--bad-on-white); margin-top: 3px; }
 .avatar { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--amber); color: #2b2005; font-weight: 700; }
 
 @media (max-width: 959px) { .split, .split.even { grid-template-columns: minmax(0, 1fr); } .switcher-name { max-width: 180px; } }

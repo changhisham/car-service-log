@@ -1,9 +1,14 @@
 import React from 'react';
 import { signOutUser } from '../../auth';
+import { setTheme, useTheme } from '../../theme';
 import { VERSION } from '../../constants/navigation';
 import { Button } from '../ui/Button';
 import { PageHeader } from '../ui/Display';
+import { Segments } from '../ui/Fields';
 import { SyncState } from '../layout/AppHeader';
+
+const THEMES = [['light', 'Light'], ['dark', 'Dark'], ['system', 'Match device']];
+const THEME_NOTES = { light: 'Always light on this device.', dark: 'Always dark on this device.' };
 
 const HELP = [
   ['When is something shown as due soon?', 'A service item turns to due soon with 15% of its distance left, or 14 days before its date. Road tax and insurance do so 30 days before they expire.'],
@@ -14,12 +19,16 @@ const HELP = [
 ];
 
 export function SettingsPage({ userEmail, saveState, onRetrySave }) {
+  const { choice, systemDark } = useTheme();
   return (
     <div className="settings">
       <PageHeader title="Settings and help" />
       <section className="panel"><h2>Account</h2>
         <div className="setting"><div><b>{userEmail || 'Signed in'}</b><small>Your garage is available on every device you sign in to.</small></div><Button onClick={() => signOutUser()}>Sign out</Button></div>
         <div className="setting"><div><b>Sync</b><small>Changes are saved as you make them.</small></div><SyncState saveState={saveState} onRetry={onRetrySave} /></div>
+      </section>
+      <section className="panel"><h2>Appearance</h2>
+        <div className="setting"><div><b>Theme</b><small>{THEME_NOTES[choice] || `Follows your device, which is ${systemDark ? 'dark' : 'light'} right now.`}</small></div><Segments label="Theme" value={choice} onChange={setTheme} options={THEMES} /></div>
       </section>
       <section className="panel"><h2>Reminders</h2>
         <div className="setting"><div><b>Shown inside the app</b><small>Overdue services and expiring documents appear under the bell and on Overview. Garage Log doesn’t send push notifications or email.</small></div></div>
