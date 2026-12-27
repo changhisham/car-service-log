@@ -16,14 +16,16 @@ picture of what it actually costs to own.
   photos; searchable and filterable by category, year or free text.
 - **Maintenance schedule** — a per-item schedule (engine oil, oil filter,
   air filter, cabin filter, brake fluid, coolant and more), each with its
-  own km/month interval. A "Needs attention" panel surfaces what's overdue
-  or due soon, with a one-tap "Log service" action.
+  own km/month interval. Overview plots the next 12 months on one timeline
+  and lists what's due first, with "Log service" or "Mark done" beside it.
 - **Fuel tracking** — log fill-ups (litres, price/litre, full-tank flag)
   and get fuel economy (km/L, L/100km, cost/km) calculated automatically
   between full-tank fill-ups, plus search/filter by station or tank type.
 - **Expense tracking** — parking, tolls, insurance, road tax, car wash and
   anything else that isn't a service, with its own search and filters.
-- **Cost Summary & Insights** — total/fuel/maintenance spend for any
+- **History** — services, fill-ups and expenses together, grouped by month,
+  with search and filters.
+- **Monthly spending & Insights** — total/fuel/maintenance spend for any
   month with month-over-month comparison, plus a category/year/trend
   breakdown across service, fuel and expenses combined.
 - **Car Details** — a dedicated record per vehicle for everything you'd
@@ -35,5 +37,5 @@ picture of what it actually costs to own.
   overdue/due-soon status, right on the dashboard.
 - **Multiple vehicles**, synced via Firebase so the same garage shows up
   on your phone and your laptop once you're signed in on both.
-- **Mobile and desktop** — a floating bottom nav and full-screen forms on
-  mobile, a sidebar and two-column forms on desktop.
+- **Mobile and desktop** — a bottom tab bar and full-screen forms on
+  mobile, a sidebar, sortable tables and dialogs on desktop.

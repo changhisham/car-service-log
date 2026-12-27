@@ -1,16 +1,13 @@
 import React, { useState } from 'react';
-import { Wrench, MapPin, FileText } from 'lucide-react';
-import { COLORS, FONT_BODY } from '../../styles/theme';
-import { TextField } from '../common/TextField';
-import { SelectField } from '../common/SelectField';
-import { FormActions } from '../common/FormActions';
-import { FormSection } from '../common/FormSection';
-import { MultiPhotoPicker } from '../common/MultiPhotoPicker';
+import { DialogForm, FormSection } from '../ui/Dialog';
+import { SelectField, TextField } from '../ui/Fields';
+import { PhotoField } from '../ui/Photos';
 import { SERVICE_TYPES } from '../../constants/serviceTypes';
 import { uid } from '../../utils/format';
 import { todayISO } from '../../utils/date';
 
-export function RecordForm({ initial, currentOdo, onSave, onCancel }) {
+// preset: starting values ({ type, notes }) when opened from a schedule item.
+export function RecordForm({ initial, preset, currentOdo, onSave, onCancel, onDelete }) {
   const [r, setR] = useState(() => initial ? {
     ...initial,
     photos: initial.photos || (initial.photo ? [initial.photo] : []),
@@ -19,47 +16,29 @@ export function RecordForm({ initial, currentOdo, onSave, onCancel }) {
     workshopLocation: initial.workshopLocation || '',
   } : {
     id: uid(), date: todayISO(), odometer: currentOdo || '', type: 'oil', cost: '', notes: '', photos: [],
-    workshopName: '', workshopPhone: '', workshopLocation: '',
+    workshopName: '', workshopPhone: '', workshopLocation: '', ...preset,
   });
+  const [checked, setChecked] = useState(false);
   const set = (k) => (val) => setR(s => ({ ...s, [k]: val }));
-  const canSave = r.date && r.odometer !== '';
+  const errors = { date: !r.date && 'Choose the service date.', odometer: r.odometer === '' && 'Enter the reading at the service.' };
+  const err = (k) => (checked ? errors[k] : null) || null;
   return (
-    <div className="gl-form-body">
-      <FormSection icon={Wrench} label="Service details" tone="green" first>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-          <TextField label="Date" required type="date" value={r.date} onChange={set('date')} />
-          <TextField label="Odometer" required type="number" value={r.odometer} onChange={set('odometer')} suffix="km" />
-        </div>
-        <SelectField label="Service type" value={r.type} onChange={set('type')}
-          options={SERVICE_TYPES.map(t => ({ value: t.key, label: t.label }))} />
-        <TextField label="Cost" type="number" value={r.cost} onChange={set('cost')} suffix="RM" placeholder="185" />
+    <DialogForm onSubmit={() => onSave(r)} onCancel={onCancel} onDelete={onDelete} errors={errors} onInvalid={() => setChecked(true)} saveLabel={initial ? 'Save changes' : 'Log service'}>
+      <FormSection title="Service">
+        <SelectField full label="Type" value={r.type} onChange={set('type')} options={SERVICE_TYPES.map(t => ({ value: t.key, label: t.label }))} />
+        <TextField label="Date" required type="date" value={r.date} onChange={set('date')} error={err('date')} />
+        <TextField label="Odometer" required type="number" value={r.odometer} onChange={set('odometer')} suffix="km" error={err('odometer')} />
+        <TextField label="Cost" type="number" value={r.cost} onChange={set('cost')} prefix="RM" placeholder="185" />
       </FormSection>
-
-      <FormSection icon={MapPin} label="Workshop" tone="amber" hint="Optional.">
-        <TextField label="Name" value={r.workshopName} onChange={set('workshopName')} placeholder="Ahmad Auto Service" />
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-          <TextField label="Phone" value={r.workshopPhone} onChange={set('workshopPhone')} placeholder="012-3456789" />
-          <TextField label="Location" value={r.workshopLocation} onChange={set('workshopLocation')} placeholder="Petaling Jaya" />
-        </div>
+      <FormSection title="Workshop" hint="Optional">
+        <TextField full label="Name" value={r.workshopName} onChange={set('workshopName')} placeholder="Ahmad Auto Service" />
+        <TextField label="Phone" type="tel" value={r.workshopPhone} onChange={set('workshopPhone')} placeholder="012-345 6789" />
+        <TextField label="Location" value={r.workshopLocation} onChange={set('workshopLocation')} placeholder="Petaling Jaya" />
       </FormSection>
-
-      <FormSection icon={FileText} label="Notes & photos" tone="green">
-        <label style={{ display: 'block' }}>
-          <div style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.steel, marginBottom: 6, fontWeight: 600 }}>Notes</div>
-          <textarea
-            value={r.notes} onChange={(e) => set('notes')(e.target.value)} rows={3}
-            placeholder="Parts used, anything worth remembering"
-            style={{
-              width: '100%', boxSizing: 'border-box', background: COLORS.bg, border: `1px solid ${COLORS.line}`,
-              borderRadius: 9, padding: '10px 12px', color: COLORS.paper, fontFamily: FONT_BODY, fontSize: 17.5,
-              outline: 'none', resize: 'vertical'
-            }}
-          />
-        </label>
-        <MultiPhotoPicker photos={r.photos} onChange={set('photos')} />
+      <FormSection title="Notes and photos" hint="Optional">
+        <TextField full multiline label="Notes" value={r.notes} onChange={set('notes')} placeholder="Parts used, anything worth remembering" />
+        <PhotoField label="Photos and receipts" photos={r.photos} onChange={set('photos')} />
       </FormSection>
-
-      <FormActions onCancel={onCancel} disabled={!canSave} onSave={() => onSave(r)} saveLabel={initial ? 'Save changes' : 'Add record'} />
-    </div>
+    </DialogForm>
   );
 }

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { storageGet, storageSet, storageGetCached } from '../storage';
 import { migrateVehicle } from '../domain/migrate';
 import { DEFAULT_MAINTENANCE_ITEMS } from '../constants/maintenanceItems';
@@ -31,34 +31,39 @@ export function useVehicles() {
     return cached && cached[0] ? cached[0].id : null;
   });
   const [saveState, setSaveState] = useState('idle'); // idle | saving | saved | error
+  const [loadError, setLoadError] = useState(false);
+  const [saveAttempt, setSaveAttempt] = useState(0);
 
   // Load — always runs, even when the cache above already rendered
   // something, so the on-screen data gets confirmed/refreshed from the
   // server. A transient fetch failure keeps whatever's already showing
   // (cached or otherwise) rather than wiping it to an empty garage.
-  // suppressSave marks the next vehicles change as "just loaded, not a
-  // real edit" so the save effect below doesn't immediately write the
-  // data straight back to Firestore right after reading it.
-  const suppressSave = useRef(true);
-  useEffect(() => {
-    (async () => {
-      try {
-        const res = await storageGet(STORAGE_KEY);
-        const data = res ? JSON.parse(res.value) : { vehicles: [] };
-        const migrated = (data.vehicles || []).map(migrateVehicle);
-        suppressSave.current = true;
-        setVehicles(migrated);
-        setActiveId(prev => (prev && migrated.some(v => v.id === prev)) ? prev : (migrated[0] ? migrated[0].id : null));
-      } catch (e) {
-        setVehicles(prev => (prev === null ? [] : prev));
-      }
-    })();
+  // loaded remembers every list that came from storage, so the save effect
+  // below can tell one from a real edit and doesn't write it straight back.
+  const loaded = useRef(null);
+  if (!loaded.current) loaded.current = new WeakSet(vehicles ? [vehicles] : []);
+  const load = useCallback(async () => {
+    setLoadError(false);
+    try {
+      const res = await storageGet(STORAGE_KEY);
+      const data = res ? JSON.parse(res.value) : { vehicles: [] };
+      const migrated = (data.vehicles || []).map(migrateVehicle);
+      loaded.current.add(migrated);
+      setLoadError(false);
+      setVehicles(migrated);
+      setActiveId(prev => (prev && migrated.some(v => v.id === prev)) ? prev : (migrated[0] ? migrated[0].id : null));
+    } catch (e) {
+      // Leave vehicles as it is. Falling back to an empty list would look
+      // like an empty garage, and adding a vehicle there would overwrite
+      // the real one on the server.
+      setLoadError(true);
+    }
   }, []);
+  useEffect(() => { load(); }, [load]);
 
   // Save (debounced-ish via effect on vehicles change, skip loads)
   useEffect(() => {
-    if (vehicles === null) return;
-    if (suppressSave.current) { suppressSave.current = false; return; }
+    if (vehicles === null || loaded.current.has(vehicles)) return;
     setSaveState('saving');
     const t = setTimeout(async () => {
       try {
@@ -69,7 +74,9 @@ export function useVehicles() {
       }
     }, 350);
     return () => clearTimeout(t);
-  }, [vehicles]);
+  }, [vehicles, saveAttempt]);
+
+  const retrySave = () => setSaveAttempt(n => n + 1);
 
   const active = useMemo(() => (vehicles || []).find(v => v.id === activeId) || null, [vehicles, activeId]);
 
@@ -207,7 +214,7 @@ export function useVehicles() {
   };
 
   return {
-    vehicles, activeId, setActiveId, active, saveState,
+    vehicles, activeId, setActiveId, active, saveState, retrySave, loadError, reload: load,
     addVehicle, saveEditedVehicle, deleteVehicle,
     addRecord, saveEditedRecord, deleteRecord,
     addFuelLog, saveEditedFuelLog, deleteFuelLog,

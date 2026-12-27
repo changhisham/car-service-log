@@ -9,6 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-semi-condensed": "^5.3.1",
     "firebase": "^10.13.0",
     "lucide-react": "^0.383.0",
     "react": "^18.3.1",

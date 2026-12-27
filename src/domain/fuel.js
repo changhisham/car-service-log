@@ -21,6 +21,7 @@ export function calculateFuelStats(vehicle) {
     const cost = logs.slice(prevIdx + 1, idx + 1).reduce((s, l) => s + (l.totalCost || 0), 0);
     if (km > 0 && litres > 0) {
       segments.push({
+        toId: logs[idx].id,
         fromDate: logs[prevIdx].date, toDate: logs[idx].date,
         km, litres, cost,
         kmPerL: km / litres,

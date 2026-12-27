@@ -1,5 +1,3 @@
-import { Disc3, Cog, FileStack, Wrench, NotebookText } from 'lucide-react';
-
 // Drives both the read-only display cards and the per-section edit forms
 // on the Car Info page. Each section is its own object on the vehicle
 // (vehicle[key]) so one section can be filled in without touching the
@@ -7,14 +5,12 @@ import { Disc3, Cog, FileStack, Wrench, NotebookText } from 'lucide-react';
 // plate, year, color, odometer, roadTaxExpiry, insuranceExpiry) plus the
 // profile fields (trim, VIN, engine number, registration date) are all
 // edited together via the Edit Vehicle form instead — see VehicleForm —
-// so the "Vehicle Information" card has one Edit button, not two.
+// so the identification sheet has one Edit button, not two.
 export const CAR_INFO_SECTIONS = [
   {
     key: 'tyres',
-    title: 'Tyre & Wheel Specifications',
-    description: 'Useful when replacing tyres or wheels',
-    icon: Disc3,
-    tone: 'amber',
+    title: 'Tyres & wheels',
+    description: 'Sizes and pressures for your next set',
     fields: [
       { key: 'tyreSize', label: 'Tyre size', placeholder: 'e.g. 215/55 R17' },
       { key: 'frontPsi', label: 'Front tyre pressure', suffix: 'PSI', type: 'number' },
@@ -29,10 +25,8 @@ export const CAR_INFO_SECTIONS = [
   },
   {
     key: 'engineSpecs',
-    title: 'Engine & Mechanical Specifications',
-    description: 'Helps identify compatible fluids and parts',
-    icon: Cog,
-    tone: 'green',
+    title: 'Engine & fluids',
+    description: 'Grades and part numbers for the workshop',
     fields: [
       { key: 'engineCapacity', label: 'Engine capacity', placeholder: 'e.g. 1.8L' },
       { key: 'engineType', label: 'Engine type' },
@@ -49,11 +43,9 @@ export const CAR_INFO_SECTIONS = [
   },
   {
     key: 'documents',
-    title: 'Documents & Expiry Dates',
-    description: 'Important for ownership and renewal reminders',
-    icon: FileStack,
-    tone: 'red',
-    note: 'Road tax and insurance expiry dates are set from Edit Vehicle — only the extra details below live here.',
+    title: 'Documents & expiry',
+    description: 'Policy details, inspection date and photos',
+    note: 'Road tax and insurance dates are set under Edit vehicle.',
     fields: [
       { key: 'insuranceProvider', label: 'Insurance provider' },
       { key: 'insurancePolicyNumber', label: 'Insurance policy number' },
@@ -63,10 +55,8 @@ export const CAR_INFO_SECTIONS = [
   },
   {
     key: 'parts',
-    title: 'Parts & Components',
-    description: 'Track replacement parts and their compatibility',
-    icon: Wrench,
-    tone: 'amber',
+    title: 'Parts & components',
+    description: 'What’s fitted now, and what fits',
     fields: [
       { key: 'batteryBrand', label: 'Battery brand & model' },
       { key: 'batterySize', label: 'Battery size' },
@@ -81,10 +71,8 @@ export const CAR_INFO_SECTIONS = [
   },
   {
     key: 'ownership',
-    title: 'Ownership & Notes',
-    description: 'Personal information that helps with long-term tracking',
-    icon: NotebookText,
-    tone: 'green',
+    title: 'Ownership & notes',
+    description: 'Purchase, warranty, workshop and notes',
     fields: [
       { key: 'purchaseDate', label: 'Purchase date', type: 'date' },
       { key: 'purchasePrice', label: 'Purchase price', suffix: 'RM', type: 'number' },

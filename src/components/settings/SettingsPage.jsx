@@ -1,95 +1,31 @@
 import React from 'react';
-import { User, LogOut, Info, Palette, Bell as BellIcon } from 'lucide-react';
-import { COLORS, FONT_BODY, FONT_MONO } from '../../styles/theme';
 import { signOutUser } from '../../auth';
+import { VERSION } from '../../constants/navigation';
+import { Button } from '../ui/Button';
+import { PageHeader } from '../ui/Display';
+import { SyncState } from '../layout/AppHeader';
 
-function Row({ icon: Icon, label, value, action }) {
+const HELP = [
+  ['When is something shown as due soon?', 'A service item turns to due soon with 15% of its distance left, or 14 days before its date. Road tax and insurance do so 30 days before they expire.'],
+  ['Why is a schedule item “not tracked”?', 'It has no last-done date and odometer yet. Open Maintenance, choose Edit schedule and fill both in, or use Mark done the next time it’s replaced.'],
+  ['Which services update the schedule by themselves?', 'Logging an engine oil change resets Engine oil, and logging a brake service resets Brake fluid. For the other items use Mark done.'],
+  ['Why is there no km/L for some fill-ups?', 'Economy needs two full tanks to compare. A partial fill counts towards the next full one.'],
+  ['Does it work without signal?', 'Yes. What you log is kept on this device and sent when you’re back online.'],
+];
+
+export function SettingsPage({ userEmail, saveState, onRetrySave }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 0', borderTop: `1px solid ${COLORS.line}` }}>
-      <div style={{
-        width: 38, height: 38, borderRadius: 10, background: COLORS.blueDim, border: `1px solid ${COLORS.line}`,
-        display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: COLORS.blue
-      }}>
-        <Icon size={17} />
-      </div>
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.steelDim, textTransform: 'uppercase', letterSpacing: 0.4, fontWeight: 700 }}>{label}</div>
-        <div style={{ fontFamily: FONT_BODY, fontSize: 14.5, color: COLORS.paper, marginTop: 2, wordBreak: 'break-all' }}>{value}</div>
-      </div>
-      {action}
-    </div>
-  );
-}
-
-function SectionCard({ title, children }) {
-  return (
-    <section className="gl-card">
-      <div className="gl-section-title">
-        <div className="gl-section-heading"><span>{title}</span></div>
-      </div>
-      {children}
-    </section>
-  );
-}
-
-export function SettingsPage({ userEmail }) {
-  return (
-    <div className="gl-section-page">
-      <div className="gl-page-heading">
-        <div>
-          <span>Settings</span>
-          <h1>App settings</h1>
-          <p>Your account, appearance, and app info.</p>
-        </div>
-      </div>
-
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <SectionCard title="Account">
-          <Row icon={User} label="Signed in as" value={userEmail || 'Unknown'} action={
-            <button
-              onClick={() => signOutUser()}
-              style={{
-                display: 'flex', alignItems: 'center', gap: 6, background: 'none', border: `1px solid ${COLORS.line}`,
-                borderRadius: 8, padding: '8px 12px', color: COLORS.rust, fontFamily: FONT_BODY, fontWeight: 700,
-                fontSize: 12.5, cursor: 'pointer', flexShrink: 0
-              }}
-            >
-              <LogOut size={14} /> Sign out
-            </button>
-          } />
-        </SectionCard>
-
-        <SectionCard title="Appearance">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 0', borderTop: `1px solid ${COLORS.line}` }}>
-            <div style={{
-              width: 38, height: 38, borderRadius: 10, background: COLORS.blueDim, border: `1px solid ${COLORS.line}`,
-              display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: COLORS.blue
-            }}>
-              <Palette size={17} />
-            </div>
-            <div style={{ flex: 1 }}>
-              <div style={{ fontFamily: FONT_BODY, fontSize: 14.5, fontWeight: 700, color: COLORS.paper }}>Emerald &amp; Ink</div>
-              <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.steelDim, marginTop: 2 }}>The current color theme. More themes are on the roadmap.</div>
-            </div>
-            <div style={{ display: 'flex', gap: 5 }}>
-              {['#16302A', '#059669', '#D4A94A'].map(c => (
-                <span key={c} style={{ width: 18, height: 18, borderRadius: 6, background: c, border: `1px solid ${COLORS.line}` }} />
-              ))}
-            </div>
-          </div>
-        </SectionCard>
-
-        <SectionCard title="Notifications">
-          <Row icon={BellIcon} label="Reminders" value="Overdue services, road tax and insurance expiry are shown on Overview and in the Reminders list." />
-        </SectionCard>
-
-        <SectionCard title="About">
-          <Row icon={Info} label="Version" value="Garage Log v3.1.2" />
-          <div style={{ fontSize: 12, color: COLORS.steelDim, fontFamily: FONT_MONO, lineHeight: 1.6, paddingTop: 14 }}>
-            © 2026 Garage Log. A garage-logbook app for tracking service history, fuel, expenses, and reminders across your vehicles.
-          </div>
-        </SectionCard>
-      </div>
+    <div className="settings">
+      <PageHeader title="Settings and help" />
+      <section className="panel"><h2>Account</h2>
+        <div className="setting"><div><b>{userEmail || 'Signed in'}</b><small>Your garage is available on every device you sign in to.</small></div><Button onClick={() => signOutUser()}>Sign out</Button></div>
+        <div className="setting"><div><b>Sync</b><small>Changes are saved as you make them.</small></div><SyncState saveState={saveState} onRetry={onRetrySave} /></div>
+      </section>
+      <section className="panel"><h2>Reminders</h2>
+        <div className="setting"><div><b>Shown inside the app</b><small>Overdue services and expiring documents appear under the bell and on Overview. Garage Log doesn’t send push notifications or email.</small></div></div>
+      </section>
+      <section className="panel"><h2>Help</h2>{HELP.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
+      <section className="panel"><h2>About</h2><div className="setting"><div><b>Garage Log {VERSION}</b><small>© 2026 Garage Log</small></div></div></section>
     </div>
   );
 }
