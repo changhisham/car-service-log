@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
-import { Loader2, AlertCircle, ShieldCheck, Wrench, FileText } from 'lucide-react';
-import { COLORS, FONT_DISPLAY, FONT_BODY } from '../../styles/theme';
-import { TextField } from '../common/TextField';
-import { PrimaryButton } from '../common/PrimaryButton';
+import { Button } from '../ui/Button';
+import { TextField } from '../ui/Fields';
+import { Notice, Plate, Status } from '../ui/Display';
+import { CarArt } from '../ui/CarArt';
+import { DueTimeline } from '../charts/DueTimeline';
+import { VERSION } from '../../constants/navigation';
 import { signInWithGoogle, signInWithEmail, signUpWithEmail, resetPassword } from '../../auth';
 
 function GoogleGlyph() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18">
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
       <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.91c1.7-1.57 2.69-3.87 2.69-6.62z" />
       <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.91-2.26c-.81.54-1.84.86-3.05.86-2.34 0-4.33-1.58-5.04-3.71H.96v2.33A9 9 0 0 0 9 18z" />
       <path fill="#FBBC05" d="M3.96 10.71A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.18.28-1.71V4.96H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.04l3-2.33z" />
@@ -17,23 +19,23 @@ function GoogleGlyph() {
 }
 
 const ERROR_MESSAGES = {
-  'auth/invalid-email': 'That email address doesn’t look right.',
+  'auth/invalid-email': 'Check the email address. It should look like name@example.com.',
   'auth/user-not-found': 'No account found with that email.',
   'auth/wrong-password': 'Incorrect password.',
   'auth/invalid-credential': 'Incorrect email or password.',
-  'auth/email-already-in-use': 'An account already exists with that email — try signing in instead.',
+  'auth/email-already-in-use': 'An account already exists with that email — sign in instead.',
   'auth/weak-password': 'Password should be at least 6 characters.',
   'auth/popup-closed-by-user': null, // user just closed the Google popup — not a real error
   'auth/network-request-failed': 'Network error — check your connection and try again.',
 };
 
-// Purely illustrative — not real data. Mirrors the shape of an actual
-// Overview reminder row (icon, label, status) so the preview reads as
-// "this is what Garage Log tracks", not as a literal dashboard.
-const PREVIEW_CARDS = [
-  { icon: FileText, label: 'Road tax', sub: 'Expires in 3 days', pill: 'Due', tone: 'rust' },
-  { icon: Wrench, label: 'Engine oil', sub: 'Serviced 2 weeks ago', pill: 'On track', tone: 'green' },
-  { icon: ShieldCheck, label: 'Insurance', sub: 'Renews next month', pill: 'Soon', tone: 'amber' },
+// Sample entries for the panel beside the form: what the app shows you once
+// a car is in it. Not real data.
+const EXAMPLE = [
+  { label: 'Road tax', days: 12, tone: 'warn', remaining: '12 days left' },
+  { label: 'Engine oil', days: 64, tone: 'ok', remaining: '2,150 km left' },
+  { label: 'Air filter', days: 170, tone: 'ok', remaining: '6 months left' },
+  { label: 'Insurance', days: 285, tone: 'ok', remaining: '9 months left' },
 ];
 
 export default function LoginPage() {
@@ -47,7 +49,7 @@ export default function LoginPage() {
   const handleError = (err) => {
     const known = ERROR_MESSAGES[err.code];
     if (known === null) return; // silently ignore (e.g. closed popup)
-    setError(known || 'Something went wrong. Please try again.');
+    setError(known || 'Couldn’t sign you in. Try again in a moment.');
   };
 
   const handleGoogle = async () => {
@@ -62,8 +64,9 @@ export default function LoginPage() {
     }
   };
 
-  const handleEmailSubmit = async () => {
-    setError(null);
+  const handleEmailSubmit = async (e) => {
+    e.preventDefault();
+    setError(null); setResetSent(false);
     if (!email || !password) { setError('Enter both email and password.'); return; }
     setBusy(true);
     try {
@@ -77,7 +80,7 @@ export default function LoginPage() {
   };
 
   const handleReset = async () => {
-    if (!email) { setError('Enter your email above first, then tap "Forgot password".'); return; }
+    if (!email) { setError('Enter your email first, then choose Forgot password.'); return; }
     setError(null);
     setBusy(true);
     try {
@@ -90,106 +93,41 @@ export default function LoginPage() {
     }
   };
 
+  const signup = mode === 'signup';
   return (
-    <div className="gl-auth-shell" style={{ fontFamily: FONT_BODY, color: COLORS.paper }}>
-      <div className="gl-auth-card">
-        <div className="gl-auth-left">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 30 }}>
-            <img src="/logo.png" alt="" style={{ width: 36, height: 36, borderRadius: 11, flexShrink: 0 }} />
-            <div>
-              <div style={{ fontFamily: FONT_DISPLAY, fontSize: 16.5, textTransform: 'uppercase', letterSpacing: 0.5 }}>Garage Log</div>
-              <div style={{ fontSize: 11, color: COLORS.steelDim, marginTop: 1 }}>Keep your drive in check</div>
-            </div>
-          </div>
+    <div className="auth">
+      <main className="auth-form">
+        <div className="auth-brand"><img src="/icon-192.png" alt="" width="36" height="36" />Garage Log</div>
+        <h1>{signup ? 'Create your account' : 'Sign in to your garage'}</h1>
+        <p>{signup ? 'One login keeps your cars in sync on every device.' : 'Your cars and records, on every device.'}</p>
 
-          <div style={{ fontFamily: FONT_DISPLAY, fontSize: 30, textTransform: 'uppercase', letterSpacing: 0.3 }}>Welcome back</div>
-          <div style={{ fontSize: 14.5, color: COLORS.steel, marginTop: 6, marginBottom: 26 }}>Sign in to sync your garage across devices.</div>
+        <Button block onClick={handleGoogle} disabled={busy}><GoogleGlyph /> Continue with Google</Button>
+        <div className="auth-or"><span>or use email</span></div>
 
-          <button
-            onClick={handleGoogle}
-            disabled={busy}
-            style={{
-              width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
-              background: COLORS.panel, border: `1px solid ${COLORS.line}`, borderRadius: 10, padding: '11px 16px',
-              fontFamily: FONT_BODY, fontWeight: 600, fontSize: 15.5, color: COLORS.paper, cursor: busy ? 'default' : 'pointer',
-              opacity: busy ? 0.6 : 1
-            }}
-          >
-            <GoogleGlyph /> Continue with Google
-          </button>
+        <form onSubmit={handleEmailSubmit} noValidate>
+          <TextField label="Email" type="email" name="email" autoComplete="email" value={email} onChange={setEmail} placeholder="you@example.com" />
+          <TextField label="Password" type="password" name="password" autoComplete={signup ? 'new-password' : 'current-password'} value={password} onChange={setPassword} hint={signup ? 'At least 6 characters.' : undefined} />
+          {error && <Notice tone="bad">{error}</Notice>}
+          {resetSent && <Notice tone="ok">Password reset email sent. Check your inbox.</Notice>}
+          <Button variant="primary" type="submit" block busy={busy}>{signup ? 'Create account' : 'Sign in'}</Button>
+        </form>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '18px 0' }}>
-            <div style={{ flex: 1, height: 1, background: COLORS.line }} />
-            <span style={{ fontSize: 13.5, color: COLORS.steelDim, textTransform: 'uppercase', letterSpacing: 0.5 }}>or email</span>
-            <div style={{ flex: 1, height: 1, background: COLORS.line }} />
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <TextField label="Email" type="email" value={email} onChange={setEmail} placeholder="you@example.com" />
-            <TextField label="Password" type="password" value={password} onChange={setPassword} placeholder={mode === 'signup' ? 'At least 6 characters' : '••••••••'} />
-
-            {mode === 'signin' && (
-              <button
-                onClick={handleReset}
-                disabled={busy}
-                style={{ alignSelf: 'flex-end', background: 'none', border: 'none', color: COLORS.blue, fontSize: 14, fontWeight: 600, cursor: 'pointer', padding: 0 }}
-              >
-                Forgot password?
-              </button>
-            )}
-
-            {resetSent && (
-              <div style={{ fontSize: 14, color: COLORS.green }}>Password reset email sent — check your inbox.</div>
-            )}
-            {error && (
-              <div style={{ display: 'flex', gap: 6, alignItems: 'flex-start', fontSize: 14, color: COLORS.rust }}>
-                <AlertCircle size={14} style={{ flexShrink: 0, marginTop: 1 }} />
-                <span>{error}</span>
-              </div>
-            )}
-
-            <div style={{ marginTop: 4 }}>
-              <PrimaryButton full disabled={busy} onClick={handleEmailSubmit}>
-                {busy ? <Loader2 size={16} className="csl-spin" style={{ display: 'inline-block', verticalAlign: 'middle' }} /> : (mode === 'signup' ? 'Create account' : 'Sign in')}
-              </PrimaryButton>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 24, paddingTop: 18, borderTop: `1px solid ${COLORS.line}` }}>
-            <div style={{ fontSize: 14, color: COLORS.steel }}>
-              {mode === 'signin' ? "Don't have an account? " : 'Already have an account? '}
-              <button
-                onClick={() => { setMode(mode === 'signin' ? 'signup' : 'signin'); setError(null); setResetSent(false); }}
-                style={{ background: 'none', border: 'none', color: COLORS.blue, fontWeight: 700, cursor: 'pointer', padding: 0, fontSize: 14 }}
-              >
-                {mode === 'signin' ? 'Create one' : 'Sign in'}
-              </button>
-            </div>
-            <div style={{ fontSize: 11, color: COLORS.steelDim }}>Garage Log v3.1.2 · © 2026</div>
-          </div>
+        <div className="auth-links">
+          <button type="button" className="link" onClick={() => { setMode(signup ? 'signin' : 'signup'); setError(null); setResetSent(false); }}>{signup ? 'I already have an account' : 'Create an account'}</button>
+          {!signup && <button type="button" className="link" onClick={handleReset} disabled={busy}>Forgot password</button>}
         </div>
-
-        <div className="gl-auth-right">
-          <div className="gl-auth-cards">
-            {PREVIEW_CARDS.map(({ icon: Icon, label, sub, pill, tone }) => {
-              const t = tone === 'rust' ? { dot: '#DC2626', pillBg: COLORS.rustDim, pillFg: COLORS.rust }
-                : tone === 'amber' ? { dot: '#B45309', pillBg: COLORS.amberDim, pillFg: COLORS.amber }
-                : { dot: '#059669', pillBg: COLORS.greenDim, pillFg: COLORS.green };
-              return (
-                <div className="gl-auth-preview-card" key={label}>
-                  <span className="gl-auth-dot" style={{ background: t.dot }} />
-                  <div>
-                    <b>{label}</b>
-                    <span>{sub}</span>
-                  </div>
-                  <span className="gl-auth-preview-pill" style={{ background: t.pillBg, color: t.pillFg }}>{pill}</span>
-                </div>
-              );
-            })}
-          </div>
-          <div className="gl-auth-tagline">Keep every vehicle's paperwork and maintenance in sync — never miss a service again.</div>
+        <footer>Garage Log {VERSION}, © 2026</footer>
+      </main>
+      <aside className="auth-aside">
+        <CarArt color="white" />
+        <h2>Know what your car needs before it’s due.</h2>
+        <p>Services, road tax and insurance on one line, by distance or date.</p>
+        <div className="auth-example">
+          <div className="auth-example-head"><Plate>WXY 1234</Plate><span>Example</span></div>
+          <DueTimeline entries={EXAMPLE} />
+          <ul className="due-list num">{EXAMPLE.map(e => <li key={e.label}><b>{e.label}</b><Status tone={e.tone}>{e.remaining}</Status></li>)}</ul>
         </div>
-      </div>
+      </aside>
     </div>
   );
 }

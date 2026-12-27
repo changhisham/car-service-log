@@ -1,0 +1,137 @@
+/* Design tokens. Deep garage green with a road-sign amber accent;
+   the type is Barlow, drawn from number plates and road signs. Components
+   use these names only, never raw values. */
+:root {
+  color-scheme: light;
+
+  --ink: #14231d;
+  --ink-2: #40514a;
+  --ink-3: #5b6b64;
+  --surface: #ffffff;
+  --canvas: #f3f6f4;
+  --surface-2: #eef3f0;
+  --line: #dde5e0;
+  --line-strong: #a8b7af;
+
+  --brand: #0b7350;
+  --brand-strong: #075239;
+  --brand-deep: #0d2b22;
+  --brand-mid: #17473a;
+  --mint: #86e3ba;
+  --amber: #f2bf4e;
+  --road: #2a3533;
+  --brand-wash: #dff2e9;
+  --on-brand: #ffffff;
+  --on-fill: #ffffff;
+  --on-brand-2: #b3cfc3;
+
+  /* Status. Always paired with a word, never colour alone. */
+  --bad: #b3261e;
+  --bad-strong: #8f1c16;
+  --bad-on-white: #b3261e;
+  --bad-wash: #fbeceb;
+  --warn: #875000;
+  --warn-mark: #d98a0b;
+  --warn-wash: #fdf3e0;
+  --ok: #17704a;
+  --pill-warn: #fcebc8;
+  --pill-warn-ink: #704200;
+  --pill-bad: #f9dcd9;
+  --pill-bad-ink: #98201a;
+
+  /* Spend groups, in fixed order. Checked for colour-blind separation. */
+  --series-fuel: #0b8f6a;
+  --series-service: #d27f14;
+  --series-expense: #7c62c4;
+
+  --plate: #101416;
+  --plate-edge: transparent;
+  --placeholder: #6b7a74;
+  --toast: #14231d;
+  --tile-mix: black;
+
+  --font: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-narrow: 'Barlow Semi Condensed', 'Barlow', 'Arial Narrow', sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 2.25rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 36px;
+  --space-7: 16px;
+
+  --radius: 8px;
+  --radius-panel: 14px;
+  --control: 38px;
+  --page: 1180px;
+  --gutter: 28px;
+  --shadow-panel: 0 1px 2px rgb(13 43 34 / 0.05), 0 6px 18px rgb(13 43 34 / 0.05);
+  --deep-fill: linear-gradient(165deg, #17443a, #0b231c 75%);
+  --shadow-overlay: 0 8px 28px rgb(13 43 34 / 0.2);
+  --ease: 140ms ease-out;
+}
+
+/* Dark theme. index.html and src/theme.js set data-theme from the saved
+   choice, or from the device when nothing is saved. The bar, sidebar and car
+   card are dark in both themes and keep their own colours. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --ink: #e8f0ec;
+  --ink-2: #bccac3;
+  --ink-3: #97a8a0;
+  --surface: #17211d;
+  --canvas: #0e1513;
+  --surface-2: #202c27;
+  --line: #2a3732;
+  --line-strong: #4b5d55;
+
+  --brand: #4cc596;
+  --brand-strong: #8ce3bd;
+  --brand-wash: #17382c;
+  --on-fill: #06231a;
+  --road: #080d0b;
+
+  --bad: #ff8f84;
+  --bad-strong: #ffb3ab;
+  --bad-wash: #3a1c19;
+  --warn: #f0b75a;
+  --warn-mark: #e09a2b;
+  --warn-wash: #35280f;
+  --ok: #5fd0a2;
+  --pill-warn: #44320f;
+  --pill-warn-ink: #f7cd83;
+  --pill-bad: #4c221e;
+  --pill-bad-ink: #ffb8b0;
+
+  /* Same three hues, re-stepped for the dark surface. */
+  --series-fuel: #12a179;
+  --series-service: #c47a1c;
+  --series-expense: #8b72d8;
+
+  --plate-edge: rgb(255 255 255 / 0.4);
+  --placeholder: #8a9b93;
+  --toast: #31423b;
+  --tile-mix: white;
+
+  --shadow-panel: 0 0 0 1px rgb(255 255 255 / 0.03), 0 6px 18px rgb(0 0 0 / 0.25);
+  --shadow-overlay: 0 10px 32px rgb(0 0 0 / 0.55);
+}
+
+@media (max-width: 719px) {
+  :root {
+    --control: 44px;
+    --gutter: 16px;
+    --space-6: 28px;
+    --space-7: 16px;
+    --text-2xl: 1.875rem;
+  }
+}

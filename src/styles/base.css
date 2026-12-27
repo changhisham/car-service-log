@@ -1,0 +1,53 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  touch-action: manipulation; /* no double-tap zoom; pinch zoom still works */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--canvas);
+}
+
+/* #root is the only scrolling element: letting html/body scroll brings back
+   the iOS rubber-band jitter on short pages. */
+#root {
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-top: 120px;
+}
+
+body, button, input, select, textarea {
+  font-family: var(--font);
+  font-size: var(--text-md);
+  line-height: 1.45;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, dl, dd, ul, ol, fieldset, figure { margin: 0; padding: 0; border: 0; }
+ul, ol { list-style: none; }
+h1 { font-family: var(--font-narrow); font-size: var(--text-2xl); line-height: 1.1; font-weight: 700; text-wrap: balance; }
+h2 { font-family: var(--font-narrow); font-size: var(--text-lg); line-height: 1.3; font-weight: 600; }
+h3 { font-size: var(--text-md); line-height: 1.4; font-weight: 600; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+img { display: block; }
+
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}

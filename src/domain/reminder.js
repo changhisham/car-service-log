@@ -4,7 +4,7 @@ export function expiryStatus(iso) {
   if (!iso) return { tone: 'neutral', text: 'Not set' };
   const d = daysBetween(todayISO(), iso);
   if (d < 0) return { tone: 'bad', text: 'Expired' };
-  if (d <= 30) return { tone: 'warn', text: `${d}d left` };
+  if (d <= 30) return { tone: 'warn', text: d === 0 ? 'Expires today' : `${d} ${d === 1 ? 'day' : 'days'} left` };
   return { tone: 'ok', text: 'Valid' };
 }
 
