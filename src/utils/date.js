@@ -1,4 +1,8 @@
-export const todayISO = () => new Date().toISOString().slice(0, 10);
+// A date's calendar day where the user is. toISOString() would give the UTC
+// day instead, which in Malaysia is still yesterday until 8am.
+const localISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+export const todayISO = () => localISO(new Date());
 
 export const fmtDate = (iso) => {
   if (!iso) return '—';
@@ -15,7 +19,7 @@ export const daysBetween = (fromISO, toISO) => {
 export const addMonths = (iso, months) => {
   const d = new Date(iso + 'T00:00:00');
   d.setMonth(d.getMonth() + months);
-  return d.toISOString().slice(0, 10);
+  return localISO(d);
 };
 
 export const monthKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
