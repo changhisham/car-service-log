@@ -59,20 +59,15 @@ export function SyncState({ saveState, onRetry }) {
 }
 
 const Wordmark = ({ onSelect }) => (
-  <button type="button" className="wordmark" onClick={() => onSelect('overview')} aria-label="Garage Log, go to overview"><img src="/icon-192.png" alt="" width="32" height="32" /><span>Garage Log<small>Keep your drive in check</small></span></button>
+  <button type="button" className="wordmark" onClick={() => onSelect('overview')} aria-label="Garage Log, go to overview"><img src="/icon-192.png?v=2" alt="" width="32" height="32" /><span>Garage Log<small>Keep your drive in check</small></span></button>
 );
 
-// Wide screens: the garage and every section stay in view.
+// Wide screens: every section stays in view.
 function Sidebar({ section, onSelect, vehicles, active, onVehicle, onAddVehicle, upcoming, onOpenEntry, onManageSchedule, saveState, onRetrySave, userEmail }) {
   return (
     <header className="sidebar">
       <div className="sidebar-head"><Wordmark onSelect={onSelect} />{active && <Reminders align="start" {...{ upcoming, onOpenEntry, onManageSchedule }} />}</div>
-      <div className="garage" role="group" aria-label="Your vehicles">
-        {vehicles.map(v => (
-          <button type="button" key={v.id} aria-pressed={v.id === active?.id} onClick={() => onVehicle(v.id)}><Plate>{v.plate}</Plate><span>{vehicleName(v)}</span></button>
-        ))}
-        <button type="button" className="garage-add" onClick={onAddVehicle}><Plus size={16} aria-hidden="true" />Add vehicle</button>
-      </div>
+      <VehicleSwitcher {...{ vehicles, active, onVehicle, onAddVehicle }} />
       {active && (
         <nav aria-label="Vehicle sections">
           {SECTIONS.map(({ key, label, icon: Icon }) => <button type="button" className="side-link" key={key} aria-current={section === key ? 'page' : undefined} onClick={() => onSelect(key)}><Icon size={19} aria-hidden="true" />{label}</button>)}

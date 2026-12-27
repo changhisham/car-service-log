@@ -97,7 +97,7 @@ export default function LoginPage() {
   return (
     <div className="auth">
       <main className="auth-form">
-        <div className="auth-brand"><img src="/icon-192.png" alt="" width="36" height="36" />Garage Log</div>
+        <div className="auth-brand"><img src="/icon-192.png?v=2" alt="" width="36" height="36" />Garage Log</div>
         <h1>{signup ? 'Create your account' : 'Sign in to your garage'}</h1>
         <p>{signup ? 'One login keeps your cars in sync on every device.' : 'Your cars and records, on every device.'}</p>
 

@@ -10,31 +10,31 @@
 /* ---- Overview ---- */
 .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; border-radius: 18px; background: var(--deep-fill); box-shadow: var(--shadow-panel); color: #fff; overflow: hidden; }
 /* A lighter wall behind the car and the floor it stands on. */
-.hero::before { content: ''; position: absolute; right: 0; top: 0; bottom: 92px; width: 46%; background: linear-gradient(150deg, #1f5e4c, #123a2f); clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }
+.hero::before { content: ''; position: absolute; right: 0; top: 0; bottom: 92px; width: 46%; background: linear-gradient(150deg, #41527a, #263149); clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }
 .hero > * { position: relative; z-index: 1; }
-.hero :focus-visible { outline-color: var(--mint); outline-offset: -3px; }
+.hero :focus-visible { outline-color: var(--glow); outline-offset: -3px; }
 .hero-main { padding: 26px 0 26px 28px; }
 .hero .plate { font-size: 1.125rem; padding: 3px 12px 4px; border-radius: 5px; box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.75); }
 .hero h1 { margin-top: 14px; font-size: 2.75rem; line-height: 1.02; }
 .hero-main > p { margin-top: 6px; color: var(--on-brand-2); }
 .odometer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-top: 20px; }
-.odometer svg { align-self: center; color: var(--mint); }
+.odometer svg { align-self: center; color: var(--glow); }
 .odometer b { font-family: var(--font-narrow); font-size: 1.875rem; font-weight: 700; line-height: 1; } .odometer small { color: var(--on-brand-2); font-size: var(--text-sm); }
 .hero-actions { position: absolute; z-index: 2; top: 18px; right: 20px; display: flex; gap: 8px; }
-.hero-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 13px; border: 1px solid rgb(255 255 255 / 0.3); border-radius: var(--radius); background: rgb(13 43 34 / 0.55); color: #fff; font-size: var(--text-sm); font-weight: 500; }
+.hero-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 13px; border: 1px solid rgb(255 255 255 / 0.3); border-radius: var(--radius); background: rgb(22 28 40 / 0.55); color: #fff; font-size: var(--text-sm); font-weight: 500; }
 .hero-btn:hover { background: #fff; color: var(--brand-deep); }
 .hero .car-art { align-self: end; width: 372px; margin: 62px 34px 6px 0; }
 /* Sits below the buttons and keeps its own shape, so the whole car shows. */
 .hero-photo { align-self: end; justify-self: end; width: auto; height: auto; max-width: 320px; max-height: 210px; margin: 66px 20px 18px 0; border-radius: 12px; }
-.hero-facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); min-height: 92px; background: rgb(5 22 16 / 0.55); }
+.hero-facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); min-height: 92px; background: rgb(8 11 18 / 0.5); }
 .hero-facts button { display: grid; grid-template-columns: 26px 1fr auto; align-content: center; gap: 2px 10px; padding: 13px 20px 13px 28px; border: 0; background: none; color: #fff; text-align: left; transition: background var(--ease); }
 .hero-facts button + button { padding-left: 22px; border-left: 1px solid rgb(255 255 255 / 0.12); }
 .hero-facts button:hover { background: rgb(255 255 255 / 0.06); }
-.hero-facts svg { grid-row: 1 / 3; align-self: center; color: var(--mint); }
+.hero-facts svg { grid-row: 1 / 3; align-self: center; color: var(--glow); }
 .hero-fact-label { font-size: var(--text-sm); color: var(--on-brand-2); }
 .hero-facts b { grid-column: 2 / -1; font-weight: 600; }
-.hero-facts .meter { grid-column: 2 / -1; max-width: none; margin: 5px 0 0; background: rgb(255 255 255 / 0.18); } .hero-facts .meter.ok i { background: var(--mint); }
-.hero .status.ok { color: var(--mint); } .hero .status.ok::before { background: var(--mint); }
+.hero-facts .meter { grid-column: 2 / -1; max-width: none; margin: 5px 0 0; background: rgb(255 255 255 / 0.18); } .hero-facts .meter.ok i { background: var(--ok-on-dark); }
+.hero .status.ok { color: var(--ok-on-dark); } .hero .status.ok::before { background: var(--ok-on-dark); }
 .hero .status.warn { color: var(--amber); } .hero .status.warn::before { background: var(--amber); }
 .hero .status.bad { color: #ffaca3; } .hero .status.bad::before { background: #ff7d70; } .hero .status.neutral { color: var(--on-brand-2); }
 
@@ -53,14 +53,14 @@
 /* ---- Due timeline: a road with a sign at each due date ---- */
 .due { overflow-x: clip; --plot: calc(var(--lanes) * 29px + 14px); margin: 0 -22px 6px; padding: 0 26px; background: linear-gradient(var(--brand-wash) calc(var(--plot)), var(--road) 0); }
 .due-plot { position: relative; height: var(--plot); }
-.due-mark { position: absolute; bottom: 0; width: 3px; margin-left: -1px; background: #8a9993; }
+.due-mark { position: absolute; bottom: 0; width: 3px; margin-left: -1px; background: #8e96a5; }
 .due-mark::after { content: ''; position: absolute; left: -4px; bottom: -5px; width: 11px; height: 11px; border: 2px solid #fff; border-radius: 50%; background: var(--brand); box-sizing: border-box; }
 .due-mark.warn::after { background: var(--amber); } .due-mark.bad::after { background: var(--bad); }
 .due-mark span { position: absolute; top: 0; left: 0; padding: 0 9px; border-radius: 0 5px 5px 5px; font-family: var(--font-narrow); font-size: var(--text-sm); font-weight: 600; line-height: 24px; white-space: nowrap; background: var(--brand); color: var(--on-fill); }
 .due-mark.warn span { background: var(--amber); color: #2b2005; } .due-mark.bad span { background: var(--bad); }
 .due-mark.flip span { left: auto; right: 0; border-radius: 5px 0 5px 5px; }
-.due-axis { position: relative; height: 48px; font-size: var(--text-xs); color: #c4cfca; }
-.due-axis::before { content: ''; position: absolute; inset: 15px -26px auto; height: 3px; background: repeating-linear-gradient(90deg, #f4f6f1 0 22px, transparent 22px 40px); opacity: 0.85; }
+.due-axis { position: relative; height: 48px; font-size: var(--text-xs); color: #c6ccd8; }
+.due-axis::before { content: ''; position: absolute; inset: 15px -26px auto; height: 3px; background: repeating-linear-gradient(90deg, #f4f5f8 0 22px, transparent 22px 40px); opacity: 0.85; }
 .due-axis b { position: absolute; top: 25px; color: #fff; font-weight: 600; }
 .due-axis span { position: absolute; top: 25px; white-space: nowrap; }
 
