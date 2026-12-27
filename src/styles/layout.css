@@ -9,7 +9,7 @@
 .wordmark { display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; color: inherit; font-family: var(--font-narrow); font-weight: 600; font-size: 1.1875rem; white-space: nowrap; }
 .wordmark img { flex: none; border-radius: 5px; }
 .topbar .plate { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.65); }
-.popover .plate { box-shadow: none; }
+.popover .plate { box-shadow: 0 0 0 1px var(--plate-edge); }
 
 .switcher { display: flex; align-items: center; gap: 10px; height: 40px; margin-left: 10px; padding: 0 10px; border: 0; border-radius: var(--radius); background: none; color: inherit; font-weight: 500; min-width: 0; }
 .switcher:hover, .switcher[aria-expanded='true'], .top-icon:hover, .top-icon[aria-expanded='true'] { background: rgb(255 255 255 / 0.1); }
@@ -48,23 +48,24 @@
 /* ---- Sidebar, 1080px and up ---- */
 .app:has(.sidebar) { display: grid; grid-template-columns: 252px minmax(0, 1fr); }
 .sidebar { position: sticky; top: 0; z-index: 21; align-self: start; display: flex; flex-direction: column; height: 100dvh; padding: 18px 14px 14px; background: var(--deep-fill); color: #fff; }
-.sidebar :focus-visible { outline-color: var(--mint); } .sidebar .popover :focus-visible { outline-color: var(--brand); outline-offset: -2px; }
+.sidebar :focus-visible { outline-color: var(--glow); } .sidebar .popover :focus-visible { outline-color: var(--brand); outline-offset: -2px; }
 .sidebar-head { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 0 8px; }
 .sidebar .wordmark { font-size: 1.3125rem; font-weight: 700; } .sidebar .wordmark img { border-radius: 8px; }
-.garage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; flex: 0 1 auto; max-height: 34dvh; margin: 20px 0 18px; padding: 6px; border-radius: 12px; background: rgb(255 255 255 / 0.06); overflow-y: auto; }
-.garage button { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 6px 8px; border: 0; border-radius: var(--radius); background: none; color: var(--on-brand-2); text-align: left; font-size: var(--text-sm); }
-.garage button span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.garage button:hover { background: rgb(255 255 255 / 0.08); color: #fff; }
-.garage button[aria-pressed='true'] { background: var(--brand-mid); color: #fff; font-weight: 600; }
-.garage .plate { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.55); font-size: var(--text-xs); }
+.sidebar > .popover-wrap { margin: 18px 0 16px; }
+.sidebar .switcher { width: 100%; height: 48px; margin: 0; padding: 0 12px 0 10px; border-radius: 10px; background: rgb(255 255 255 / 0.08); text-align: left; }
+.sidebar .switcher:hover, .sidebar .switcher[aria-expanded='true'] { background: rgb(255 255 255 / 0.14); }
+.sidebar .switcher .plate { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.55); font-size: var(--text-xs); }
+.sidebar .switcher-name { flex: 1; } .switcher > svg { flex: none; transition: rotate var(--ease); } .switcher[aria-expanded='true'] > svg { rotate: 180deg; }
+.sidebar .switcher + .popover { width: 290px; } .switcher + .popover { max-height: 60dvh; overflow-y: auto; }
+.switcher + .popover .menu-item > span:not(.plate) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .switcher + .popover svg { flex: none; }
 .side-link { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 42px; margin-bottom: 2px; padding: 0 12px; border: 0; border-radius: var(--radius); background: none; color: var(--on-brand-2); font-weight: 500; text-align: left; transition: background var(--ease), color var(--ease); }
 .side-link:hover { background: rgb(255 255 255 / 0.07); color: #fff; }
-.side-link[aria-current] { background: linear-gradient(90deg, rgb(52 211 153 / 0.3), rgb(52 211 153 / 0.08)); box-shadow: inset 3px 0 var(--mint); color: #fff; font-weight: 600; } .side-link[aria-current] svg { color: var(--mint); }
+.side-link[aria-current] { background: linear-gradient(90deg, rgb(110 155 255 / 0.32), rgb(110 155 255 / 0.1)); box-shadow: inset 3px 0 var(--glow); color: #fff; font-weight: 600; } .side-link[aria-current] svg { color: var(--glow); }
 .wordmark { text-align: left; } .wordmark small { display: block; white-space: nowrap; font-family: var(--font); font-size: var(--text-xs); font-weight: 400; line-height: 1.2; color: var(--on-brand-2); } .topbar .wordmark small { display: none; }
 .sidebar-foot { margin-top: auto; padding-top: 12px; }
 .sidebar-account { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 12px 4px 0 8px; border-top: 1px solid rgb(255 255 255 / 0.14); }
 .sidebar-account > div { flex: 1; min-width: 0; font-size: var(--text-sm); } .sidebar-account > div > span:first-child { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sidebar-account .sync { font-size: var(--text-xs); color: var(--mint); } .sidebar-account .sync.error { color: var(--bad-on-white); margin-top: 3px; }
+.sidebar-account .sync { font-size: var(--text-xs); color: var(--ok-on-dark); } .sidebar-account .sync.error { color: var(--bad-on-white); margin-top: 3px; }
 .avatar { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--amber); color: #2b2005; font-weight: 700; }
 
 @media (max-width: 959px) { .split, .split.even { grid-template-columns: minmax(0, 1fr); } .switcher-name { max-width: 180px; } }

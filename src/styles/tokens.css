@@ -1,29 +1,31 @@
-/* Design tokens. Deep garage green with a road-sign amber accent;
-   the type is Barlow, drawn from number plates and road signs. Components
-   use these names only, never raw values. */
+/* Design tokens. Slate and blue with a road-sign amber accent. Green is
+   kept for "on track" and nothing else. The type is Barlow, drawn from
+   number plates and road signs. Components use these names only, never raw
+   values. */
 :root {
   color-scheme: light;
 
-  --ink: #14231d;
-  --ink-2: #40514a;
-  --ink-3: #5b6b64;
+  --ink: #171c26;
+  --ink-2: #454d5c;
+  --ink-3: #5f6878;
   --surface: #ffffff;
-  --canvas: #f3f6f4;
-  --surface-2: #eef3f0;
-  --line: #dde5e0;
-  --line-strong: #a8b7af;
+  --canvas: #f4f5f8;
+  --surface-2: #eef0f4;
+  --line: #e0e3ea;
+  --line-strong: #abb2c0;
 
-  --brand: #0b7350;
-  --brand-strong: #075239;
-  --brand-deep: #0d2b22;
-  --brand-mid: #17473a;
-  --mint: #86e3ba;
+  --brand: #2257c9;
+  --brand-strong: #173f97;
+  --brand-deep: #161c28;
+  --brand-mid: #2c374e;
+  --glow: #a3c3ff;
+  --ok-on-dark: #7fdcb0;
   --amber: #f2bf4e;
-  --road: #2a3533;
-  --brand-wash: #dff2e9;
+  --road: #2b303a;
+  --brand-wash: #e7eefc;
   --on-brand: #ffffff;
   --on-fill: #ffffff;
-  --on-brand-2: #b3cfc3;
+  --on-brand-2: #b7c1d3;
 
   /* Status. Always paired with a word, never colour alone. */
   --bad: #b3261e;
@@ -34,20 +36,22 @@
   --warn-mark: #d98a0b;
   --warn-wash: #fdf3e0;
   --ok: #17704a;
+  --pill-ok: #dff2e9;
+  --pill-ok-ink: #0b5a3d;
   --pill-warn: #fcebc8;
   --pill-warn-ink: #704200;
   --pill-bad: #f9dcd9;
   --pill-bad-ink: #98201a;
 
   /* Spend groups, in fixed order. Checked for colour-blind separation. */
-  --series-fuel: #0b8f6a;
+  --series-fuel: #2f66dd;
   --series-service: #d27f14;
-  --series-expense: #7c62c4;
+  --series-expense: #c0508f;
 
-  --plate: #101416;
+  --plate: #101216;
   --plate-edge: transparent;
-  --placeholder: #6b7a74;
-  --toast: #14231d;
+  --placeholder: #6c7585;
+  --toast: #1f2736;
   --tile-mix: black;
 
   --font: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -73,9 +77,9 @@
   --control: 38px;
   --page: 1180px;
   --gutter: 28px;
-  --shadow-panel: 0 1px 2px rgb(13 43 34 / 0.05), 0 6px 18px rgb(13 43 34 / 0.05);
-  --deep-fill: linear-gradient(165deg, #17443a, #0b231c 75%);
-  --shadow-overlay: 0 8px 28px rgb(13 43 34 / 0.2);
+  --shadow-panel: 0 1px 2px rgb(22 28 40 / 0.05), 0 6px 18px rgb(22 28 40 / 0.05);
+  --deep-fill: linear-gradient(165deg, #2a354c, #131824 75%);
+  --shadow-overlay: 0 8px 28px rgb(22 28 40 / 0.2);
   --ease: 140ms ease-out;
 }
 
@@ -85,20 +89,20 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --ink: #e8f0ec;
-  --ink-2: #bccac3;
-  --ink-3: #97a8a0;
-  --surface: #17211d;
-  --canvas: #0e1513;
-  --surface-2: #202c27;
-  --line: #2a3732;
-  --line-strong: #4b5d55;
+  --ink: #e9ecf2;
+  --ink-2: #bdc4d0;
+  --ink-3: #98a1b1;
+  --surface: #181d27;
+  --canvas: #0f1218;
+  --surface-2: #222936;
+  --line: #2b3342;
+  --line-strong: #4d586b;
 
-  --brand: #4cc596;
-  --brand-strong: #8ce3bd;
-  --brand-wash: #17382c;
-  --on-fill: #06231a;
-  --road: #080d0b;
+  --brand: #7ea9ff;
+  --brand-strong: #b3ccff;
+  --brand-wash: #1c2b4a;
+  --on-fill: #0a1836;
+  --road: #090b10;
 
   --bad: #ff8f84;
   --bad-strong: #ffb3ab;
@@ -107,19 +111,21 @@
   --warn-mark: #e09a2b;
   --warn-wash: #35280f;
   --ok: #5fd0a2;
+  --pill-ok: #17382c;
+  --pill-ok-ink: #8ce3bd;
   --pill-warn: #44320f;
   --pill-warn-ink: #f7cd83;
   --pill-bad: #4c221e;
   --pill-bad-ink: #ffb8b0;
 
   /* Same three hues, re-stepped for the dark surface. */
-  --series-fuel: #12a179;
+  --series-fuel: #4f83ee;
   --series-service: #c47a1c;
-  --series-expense: #8b72d8;
+  --series-expense: #cc5f9b;
 
   --plate-edge: rgb(255 255 255 / 0.4);
-  --placeholder: #8a9b93;
-  --toast: #31423b;
+  --placeholder: #8b94a5;
+  --toast: #323c4f;
   --tile-mix: white;
 
   --shadow-panel: 0 0 0 1px rgb(255 255 255 / 0.03), 0 6px 18px rgb(0 0 0 / 0.25);

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#3a6fe0"/><stop offset="1" stop-color="#182a5c"/></linearGradient></defs>
+  <rect width="512" height="512" fill="url(#g)"/>
+  <!-- garage -->
+  <path d="M116 214 L256 118 L396 214" fill="none" stroke="#fff" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- car, head on -->
+  <path d="M150 352 h44 v26 a12 12 0 0 1 -12 12 h-20 a12 12 0 0 1 -12 -12Z M318 352 h44 v26 a12 12 0 0 1 -12 12 h-20 a12 12 0 0 1 -12 -12Z" fill="#fff"/>
+  <path d="M202 208 h108 a24 24 0 0 1 22.500 15.700 L350 272 a40 40 0 0 1 22 36 v38 a18 18 0 0 1 -18 18 H158 a18 18 0 0 1 -18 -18 v-38 a40 40 0 0 1 22 -36 L179.500 223.700 A24 24 0 0 1 202 208Z" fill="#fff"/>
+  <path d="M210 232 h92 a8 8 0 0 1 7.500 5.300 L320 268 H192 l10.500 -30.700 A8 8 0 0 1 210 232Z" fill="#1c3472"/>
+  <circle cx="180" cy="314" r="17" fill="#f2b233"/><circle cx="332" cy="314" r="17" fill="#f2b233"/>
+  <path d="M222 314 h68" stroke="#1c3472" stroke-width="16" stroke-linecap="round"/>
+</svg>
