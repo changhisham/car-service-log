@@ -1,6 +1,8 @@
 import { BarChart3, Car, Fuel, Gauge, History, Menu, Receipt, Wrench } from 'lucide-react';
+import { version } from '../../package.json';
 
-export const VERSION = '3.1.2';
+// package.json is the only place the version is set: npm version <level> --no-git-tag-version
+export const VERSION = version;
 
 // Desktop navigation, in order. `nav` marks the ones that also sit in the phone's
 // bottom bar; the rest are reached from More.

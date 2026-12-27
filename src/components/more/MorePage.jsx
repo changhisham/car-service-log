@@ -1,5 +1,6 @@
 import React from 'react';
 import { BarChart3, Car, ChevronRight, Cog, FileText, History, ListChecks, Settings } from 'lucide-react';
+import { VERSION } from '../../constants/navigation';
 import { fmtKm } from '../../utils/format';
 import { Plate } from '../ui/Display';
 import { IconTile } from '../ui/Icons';
@@ -32,6 +33,7 @@ export function MorePage({ vehicle, dueCount, onSelect, onCarInfo, onReminders }
           <div className="panel">{items.map(([icon, tone, label, note, onClick]) => <button type="button" key={label} onClick={onClick}><IconTile icon={icon} tone={tone} /><span><b>{label}</b><small>{note}</small></span><ChevronRight size={18} aria-hidden="true" /></button>)}</div>
         </section>
       ))}
+      <p className="app-version">Version {VERSION}</p>
     </>
   );
 }
