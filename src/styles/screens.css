@@ -212,12 +212,15 @@
 @media (max-width: 719px) {
   .auth-form { padding: 32px 22px; justify-content: flex-start; } .auth-brand { margin-bottom: 32px; }
   .panel { padding: 16px; }
-  .hero::before { top: 0; bottom: auto; height: 158px; width: 100%; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 78%); }
-  .hero { display: flex; flex-direction: column; } .hero .car-art { order: -1; align-self: center; width: 250px; margin: 24px 0 0; }
-  .hero-photo { order: -1; align-self: center; max-width: calc(100% - var(--gutter) * 2); max-height: 230px; margin: 14px var(--gutter) 0; }
-  .hero-main { padding: 18px var(--gutter) 16px; } .hero h1 { font-size: 2.125rem; margin-top: 10px; } .hero .plate { font-size: 1rem; } .odometer { margin-top: 14px; }
-  .hero-actions { position: static; padding: 0 var(--gutter) 18px; } .hero-btn { flex: 1; justify-content: center; min-height: 40px; }
-  .hero-facts { grid-template-columns: 1fr; } .hero-facts button, .hero-facts button + button { padding: 11px var(--gutter); border-left: 0; } .hero-facts button + button { border-top: 1px solid rgb(255 255 255 / 0.12); }
+  /* Photo on the left, details beside it, then the buttons and due dates. */
+  .hero { grid-template-columns: 42% minmax(0, 1fr); column-gap: 14px; } .hero::before { display: none; }
+  .hero-photo, .hero .car-art { grid-area: 1 / 1; align-self: center; justify-self: center; width: auto; max-width: 100%; max-height: 150px; margin: 16px 0 14px 14px; } .hero .car-art { width: 100%; }
+  .hero-photo { max-width: calc(100% - 14px); border-radius: 10px; } .hero .car-art { width: calc(100% - 14px); }
+  .hero-main { grid-area: 1 / 2; align-self: center; padding: 16px 14px 14px 0; } .hero h1 { margin-top: 8px; font-size: 1.5rem; overflow-wrap: anywhere; } .hero .plate { font-size: var(--text-md); padding: 1px 9px 2px; } .hero-main > p { margin-top: 3px; font-size: var(--text-sm); }
+  .odometer { gap: 0 7px; margin-top: 9px; } .odometer svg { width: 17px; } .odometer b { font-size: 1.375rem; } .odometer small { flex-basis: 100%; font-size: var(--text-xs); }
+  .hero-actions { grid-column: 1 / -1; position: static; padding: 0 14px 14px; } .hero-btn { flex: 1; justify-content: center; min-height: 40px; }
+  .hero-facts { grid-template-columns: 1fr 1fr; } .hero-facts button, .hero-facts button + button { grid-template-columns: 22px minmax(0, 1fr); padding: 11px 14px; } .hero-facts button:first-child { grid-column: 1 / -1; grid-template-columns: 22px 1fr auto; border-bottom: 1px solid rgb(255 255 255 / 0.12); } .hero-facts button:nth-child(2) { border-left: 0; }
+  .hero-facts button + button svg { grid-row: 1 / 4; } .hero-facts button + button b { grid-area: 2 / 2; } .hero-facts button + button .status { grid-area: 3 / 2; }
   .log-actions { grid-template-columns: 1fr 1fr; gap: 10px; } .log-actions button { gap: 10px; padding: 9px 10px; }
   .month { grid-template-columns: 1fr; } .donut { width: 156px; margin-inline: auto; }
   .due { margin-inline: -16px; padding-inline: 18px; } .due-axis::before { inset-inline: -18px; }
